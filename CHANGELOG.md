@@ -7,6 +7,7 @@ Notable changes to Roller. Versions follow the tags of this repository and the `
 ### Fixed
 
 - `roller export --format atif` now exports JSON-encoded tool arguments from Stirrup traces as objects. Existing runs can be exported again without collecting new samples.
+- `roller bench report` ignores non-finite grader scores and counts samples with no finite score as unscored. This also works for existing runs.
 
 ## 0.8.1 - 2026-12-24
 

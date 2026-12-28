@@ -278,7 +278,14 @@ class ActfToAtifTests(unittest.TestCase):
         self.assertEqual(exported["arguments"], {"path": "input.txt"})
 
     def test_other_argument_strings_are_preserved_verbatim(self) -> None:
-        for raw in ('{"path":', "[1, 2]", '"text"'):
+        for raw in (
+            '{"path":',
+            "[1, 2]",
+            '"text"',
+            '{"value": NaN}',
+            '{"items": [1e400]}',
+            r'{"path": "\ud800"}',
+        ):
             with self.subTest(raw=raw):
                 trajectory = _trajectory()
                 call = trajectory["steps"][0]["assistant_content"]["tool_calls"][0]
